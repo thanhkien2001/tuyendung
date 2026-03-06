@@ -51,7 +51,7 @@
                     <tr>
                         <td>
                             <div style="font-weight:600;font-size:14px">{{ $job->title }}</div>
-                            <div style="font-size:12px;color:var(--text-muted)">📍 {{ $job->location }}</div>
+                            <div style="font-size:12px;color:var(--text-muted)"><i class="fa-solid fa-location-dot"></i> {{ $job->location }}</div>
                             @if(!empty($job->skills_required_array))
                             <div class="job-tags" style="margin-top:6px">
                                 @foreach(array_slice($job->skills_required_array, 0, 3) as $skill)

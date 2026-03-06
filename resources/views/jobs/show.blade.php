@@ -146,7 +146,7 @@
                     <p style="font-size:13px;color:var(--text-muted);line-height:1.6">{{ Str::limit($job->company->companyProfile->description, 150) }}</p>
                     @endif
                     @if($job->company->companyProfile?->address)
-                    <div style="margin-top:12px;font-size:13px;color:var(--text-muted)">📍 {{ $job->company->companyProfile->address }}</div>
+                    <div style="margin-top:12px;font-size:13px;color:var(--text-muted)"><i class="fa-solid fa-location-dot"></i> {{ $job->company->companyProfile->address }}</div>
                     @endif
                 </div>
             </div>

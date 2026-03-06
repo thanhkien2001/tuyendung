@@ -242,10 +242,10 @@
                             </div>
                             <div class="job-list-company">{{ $job->company->companyProfile?->company_name ?? $job->company->name }}</div>
                             <div class="job-list-meta">
-                                <span>📍 {{ $job->location }}</span>
-                                <span>⏰ {{ $job->job_type_label }}</span>
+                                <span><i class="fa-solid fa-location-dot"></i> {{ $job->location }}</span>
+                                <span><i class="fa-solid fa-briefcase"></i> {{ $job->job_type_label }}</span>
                                 @if($job->deadline)
-                                <span>📅 {{ $job->deadline->format('d/m/Y') }}</span>
+                                <span><i class="fa-regular fa-calendar-days"></i> {{ $job->deadline->format('d/m/Y') }}</span>
                                 @endif
                             </div>
                             <div class="job-tags">
@@ -264,7 +264,7 @@
 
                 {{-- Pagination --}}
                 @if($jobs->hasPages())
-                <div class="pagination">
+                <div class="pagination-container" style="margin-top:20px;">
                     {{ $jobs->links() }}
                 </div>
                 @endif

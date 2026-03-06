@@ -68,7 +68,7 @@
                         <tr>
                             <td>
                                 <div style="font-weight:600;font-size:14px">{{ $job->title }}</div>
-                                <div style="font-size:12px;color:var(--text-muted)">📍 {{ $job->location }}</div>
+                                <div style="font-size:12px;color:var(--text-muted)"><i class="fa-solid fa-location-dot"></i> {{ $job->location }}</div>
                             </td>
                             <td><span class="tag">{{ $job->job_type_label }}</span></td>
                             <td>

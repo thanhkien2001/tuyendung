@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
@@ -826,41 +827,87 @@
         }
 
         /* ─── Pagination ─── */
-        .pagination {
-            display: flex;
-            gap: 4px;
-            align-items: center;
-            justify-content: center;
+        .pagination-container {
             padding: 24px 0;
+            display: flex;
+            justify-content: center;
         }
 
+        .pagination-container nav {
+            width: 100%;
+        }
+
+        /* Ẩn phần tử xem trên điện thoại có dòng "Previous, Next" */
+        .pagination-container .d-sm-none {
+            display: none !important;
+        }
+
+        /* Ẩn thẻ div chứa text "Showing 1 to..." */
+        .pagination-container .d-sm-flex>div:first-child {
+            display: none !important;
+        }
+
+        /* Đẩy phần phân trang ra chính giữa */
+        .pagination-container .d-sm-flex {
+            justify-content: center !important;
+            width: 100%;
+        }
+
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+            list-style: none;
+            margin: 0;
+        }
+
+        .pagination .page-item {
+            margin: 0;
+        }
+
+        .pagination .page-link,
         .pagination a,
         .pagination span {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius-sm);
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: var(--radius-sm) !important;
             font-size: 14px;
-            font-weight: 500;
+            font-weight: 600;
             border: 1px solid var(--border);
             background: var(--surface);
             color: var(--text-muted);
             text-decoration: none;
             transition: all .15s;
+            margin: 0 !important;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
         }
 
+        .pagination .page-link:hover,
         .pagination a:hover {
             background: var(--surface-3);
             color: var(--text);
             border-color: var(--text-muted);
         }
 
+        .pagination .active .page-link,
         .pagination .active span {
             background: var(--accent);
             border-color: var(--accent);
             color: #fff;
+            box-shadow: 0 4px 10px rgba(233, 69, 96, 0.25);
+        }
+
+        .pagination .disabled .page-link,
+        .pagination .disabled span {
+            opacity: 0.5;
+            background: var(--surface-2);
+            pointer-events: none;
         }
 
         /* ─── Footer ─── */
