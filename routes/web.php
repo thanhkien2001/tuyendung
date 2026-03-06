@@ -37,6 +37,9 @@ Route::middleware(['auth', 'role:candidate'])->prefix('ung-vien')->name('candida
     Route::get('/ho-so', [CandidateProfile::class, 'edit'])->name('profile.edit');
     Route::post('/ho-so', [CandidateProfile::class, 'update'])->name('profile.update');
 
+    // AI Chatbot
+    Route::post('/chat', [\App\Http\Controllers\Candidate\ChatController::class, 'send'])->name('chat');
+
     // Applications
     Route::post('/jobs/{job}/apply', [ApplicationController::class, 'store'])->name('jobs.apply');
 });
