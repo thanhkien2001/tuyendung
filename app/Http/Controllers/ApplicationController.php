@@ -26,12 +26,14 @@ class ApplicationController extends Controller
             'cover_letter' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        Application::create([
+        $application = Application::create([
             'job_id' => $job->id,
             'candidate_id' => auth()->id(),
             'cover_letter' => $request->cover_letter,
             'status' => 'pending',
         ]);
+
+        broadcast(new \App\Events\NewApplicationReceived($application));
 
         return back()->with('success', 'Ứng tuyển thành công! Hãy chờ doanh nghiệp phản hồi.');
     }

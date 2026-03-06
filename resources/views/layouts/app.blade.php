@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    @vite(['resources/js/app.js'])
 
     <style>
         :root {
@@ -1255,7 +1256,77 @@
                 bar.style.width = target + '%';
             }, 100);
         });
+
+        // Toast Notification System
+        window.showToast = function(title, message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: var(--surface);
+                border-left: 4px solid ${type === 'success' ? 'var(--success)' : 'var(--accent)'};
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                padding: 16px 20px;
+                border-radius: var(--radius-sm);
+                margin-top: 10px;
+                transform: translateX(120%);
+                transition: transform 0.3s ease;
+                min-width: 300px;
+            `;
+            toast.innerHTML = `
+                <div style="font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--text)">${title}</div>
+                <div style="font-size: 13px; color: var(--text-muted)">${message}</div>
+            `;
+            container.appendChild(toast);
+
+            // trigger animation
+            setTimeout(() => toast.style.transform = 'translateX(0)', 10);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateX(120%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        };
     </script>
+
+    <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column;"></div>
+
+    @auth
+    <script type="module">
+        document.addEventListener('DOMContentLoaded', () => {
+            const userRole = '{{ auth()->user()->role }}';
+            const userId = '{{ auth()->id() }}';
+
+            if (window.Echo) {
+                if (userRole === 'candidate') {
+                    window.Echo.private(`candidate.${userId}`)
+                        .listen('ApplicationStatusChanged', (e) => {
+                            const statusMap = {
+                                'accepted': 'chấp nhận phỏng vấn',
+                                'rejected': 'từ chối',
+                                'reviewing': 'đang xem xét'
+                            };
+                            let statusText = statusMap[e.status] || 'cập nhật';
+                            let type = e.status === 'rejected' ? 'error' : 'success';
+
+                            showToast('Cập nhật trạng thái ứng tuyển',
+                                `Hồ sơ của bạn tại <b>${e.company_name}</b> đã chuyển sang: ${statusText}`,
+                                type
+                            );
+                        });
+                } else if (userRole === 'company') {
+                    window.Echo.private(`company.${userId}`)
+                        .listen('NewApplicationReceived', (e) => {
+                            showToast('Ứng viên mới',
+                                `<b>${e.candidate_name}</b> vừa ứng tuyển vào vị trí <b>${e.job_title}</b>`,
+                                'info'
+                            );
+                        });
+                }
+            }
+        });
+    </script>
+    @endauth
+
     @stack('scripts')
 </body>
 

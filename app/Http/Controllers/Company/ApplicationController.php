@@ -59,6 +59,8 @@ class ApplicationController extends Controller
             'company_note' => $request->company_note,
         ]);
 
+        broadcast(new \App\Events\ApplicationStatusChanged($application));
+
         $statusLabel = match ($request->status) {
             'reviewing' => 'Đang xem xét',
             'accepted' => 'Chấp nhận phỏng vấn',
