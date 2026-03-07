@@ -33,7 +33,7 @@ class SmartCvParserAgent implements Agent, HasStructuredOutput
             'name' => $schema->string('Họ và tên ứng viên')->nullable(),
             'title' => $schema->string('Chức danh chuyên môn hoặc vị trí mong muốn (VD: Backend Developer, PHP Dev)')->nullable(),
             'years_of_experience' => $schema->integer('Tổng số năm kinh nghiệm (số nguyên)')->nullable(),
-            'skills' => $schema->array(
+            'skills' => $schema->array()->items(
                 $schema->string('Tên công nghệ (Laravel, React, Git, v.v.)')
             )->description('Danh sách kỹ năng công nghệ cốt lõi')->nullable(),
         ];
