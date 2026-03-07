@@ -43,4 +43,9 @@ class CandidateProfile extends Model
         }
         return array_map('trim', explode(',', $this->skills));
     }
+
+    public function projects()
+    {
+        return $this->hasMany(CandidateProject::class, 'candidate_profile_id');
+    }
 }

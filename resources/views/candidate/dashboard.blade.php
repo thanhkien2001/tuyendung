@@ -97,7 +97,10 @@
                 <div class="page-title">Xin chào, {{ Str::limit($user->name, 20) }} 👋</div>
                 <div class="page-subtitle">Quản lý hồ sơ và theo dõi ứng tuyển của bạn</div>
             </div>
-            <a href="{{ route('candidate.profile.edit') }}" class="btn btn-outline">Cập nhật hồ sơ</a>
+            <div style="display:flex;gap:12px;">
+                <a href="{{ route('candidate.cv-builder.index') }}" class="btn btn-primary"><i class="fas fa-file-pdf" style="margin-right:8px;"></i> Xuất CV PDF</a>
+                <a href="{{ route('candidate.profile.edit') }}" class="btn btn-outline">Cập nhật hồ sơ</a>
+            </div>
         </div>
     </div>
 </div>

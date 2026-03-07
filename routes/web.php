@@ -40,6 +40,14 @@ Route::middleware(['auth', 'role:candidate'])->prefix('ung-vien')->name('candida
     // AI Chatbot
     Route::post('/chat', [\App\Http\Controllers\Candidate\ChatController::class, 'send'])->name('chat');
 
+    // Portfolio Projects
+    Route::post('/du-an', [\App\Http\Controllers\Candidate\ProjectController::class, 'store'])->name('projects.store');
+    Route::delete('/du-an/{project}', [\App\Http\Controllers\Candidate\ProjectController::class, 'destroy'])->name('projects.destroy');
+
+    // CV Builder & Export PDF
+    Route::get('/cv-builder', [\App\Http\Controllers\Candidate\CvBuilderController::class, 'index'])->name('cv-builder.index');
+    Route::get('/cv-builder/export-pdf', [\App\Http\Controllers\Candidate\CvBuilderController::class, 'exportPdf'])->name('cv-builder.export');
+
     // Applications
     Route::post('/jobs/{job}/apply', [ApplicationController::class, 'store'])->name('jobs.apply');
 });

@@ -183,6 +183,100 @@
                     <button type="submit" class="btn btn-primary">Lưu hồ sơ</button>
                 </div>
             </form>
+
+            <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--border);">
+
+            {{-- Portfolio Projects Manager --}}
+            <div class="card" style="margin-bottom:24px" id="portfolio">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="card-title">Dự án Portfolio</div>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('add-project-modal').style.display='flex'">+ Thêm dự án</button>
+                </div>
+
+                @if($profile && $profile->projects && $profile->projects->count() > 0)
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 20px;">
+                    @foreach($profile->projects as $project)
+                    <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-2);">
+                        @if($project->image_path)
+                        <img src="{{ Storage::url($project->image_path) }}" alt="{{ $project->title }}" style="width: 100%; height: 160px; object-fit: cover; border-bottom: 1px solid var(--border);">
+                        @else
+                        <div style="width: 100%; height: 160px; background: var(--surface-3); display: flex; align-items: center; justify-content: center; color: var(--text-muted); border-bottom: 1px solid var(--border);">
+                            Không có ảnh
+                        </div>
+                        @endif
+                        <div style="padding: 16px;">
+                            <div style="font-weight: 600; font-size: 16px;">{{ $project->title }}</div>
+                            <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                {{ $project->description ?: 'Không có mô tả' }}
+                            </div>
+                            <div style="display: flex; gap: 8px; margin-top: 12px;">
+                                @if($project->project_link)
+                                <a href="{{ $project->project_link }}" target="_blank" style="font-size: 12px; color: var(--primary); text-decoration: none;"><i class="fas fa-external-link-alt"></i> Xem Live</a>
+                                @endif
+                                @if($project->github_link)
+                                <a href="{{ $project->github_link }}" target="_blank" style="font-size: 12px; color: var(--text-main); text-decoration: none;"><i class="fab fa-github"></i> GitHub</a>
+                                @endif
+                            </div>
+                        </div>
+                        <div style="border-top: 1px solid var(--border); padding: 8px 16px; background: var(--surface-1); text-align: right;">
+                            <form action="{{ route('candidate.projects.destroy', $project) }}" method="POST" onsubmit="return confirm('Bạn có chắc chắn muốn xóa dự án này?');" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" style="background:none;border:none;color:var(--danger);font-size:12px;cursor:pointer;padding:0;">Xóa dự án</button>
+                            </form>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+                @else
+                <div style="padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 14px;">
+                    Chưa có dự án nào trong Portfolio của bạn. Hãy thêm dự án để gây ấn tượng với nhà tuyển dụng!
+                </div>
+                @endif
+            </div>
+
+            {{-- Modal Thêm Dự Án --}}
+            <div id="add-project-modal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000;">
+                <div class="card" style="width: 100%; max-width: 500px; margin: 20px; max-height: 90vh; overflow-y: auto;">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div class="card-title">Thêm Dự Án Mới</div>
+                        <button type="button" onclick="document.getElementById('add-project-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer">&times;</button>
+                    </div>
+                    <div style="padding: 20px;">
+                        <form action="{{ route('candidate.projects.store') }}" method="POST" enctype="multipart/form-data">
+                            @csrf
+                            <div class="form-group">
+                                <label class="form-label">Tên dự án <span style="color:var(--danger)">*</span></label>
+                                <input type="text" name="title" class="form-control" required placeholder="Nhập tên dự án...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Mô tả ngắn</label>
+                                <textarea name="description" class="form-control" rows="3" placeholder="Vai trò của bạn, công nghệ sử dụng, kết quả đạt được..."></textarea>
+                            </div>
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fas fa-link"></i> Link Live</label>
+                                    <input type="url" name="project_link" class="form-control" placeholder="https://example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label"><i class="fab fa-github"></i> Link mã nguồn</label>
+                                    <input type="url" name="github_link" class="form-control" placeholder="https://github.com/...">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Upload Hình ảnh / Screenshot</label>
+                                <input type="file" name="image" class="form-control" accept="image/*">
+                                <div class="form-hint">Khuyến nghị tỉ lệ 16:9, tối đa 5MB.</div>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                                <button type="button" class="btn btn-ghost" onclick="document.getElementById('add-project-modal').style.display='none'">Hủy</button>
+                                <button type="submit" class="btn btn-primary">Lưu dự án</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {{-- End Modal --}}
         </div>
     </div>
 </div>
