@@ -65,6 +65,24 @@
                 </div>
                 @endif
 
+                {{-- Privacy & Seeking Status --}}
+                <div class="card" style="margin-bottom:20px; border-color: var(--accent); background: linear-gradient(to right, rgba(59, 130, 246, 0.05), transparent);">
+                    <div class="card-header" style="border-bottom: none; padding-bottom: 0;">
+                        <div class="card-title" style="display:flex; align-items:center; gap: 8px;">
+                            <i class="fas fa-shield-alt" style="color:var(--accent)"></i> Trạng thái tìm việc
+                        </div>
+                    </div>
+                    <div style="padding: 20px;">
+                        <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer;">
+                            <input type="checkbox" name="is_seeking" value="1" {{ old('is_seeking', $profile?->is_seeking ?? true) ? 'checked' : '' }} style="margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent);">
+                            <div>
+                                <div style="font-weight: 600; font-size: 15px; color: var(--primary);">Cho phép Nhà tuyển dụng tìm kiếm hồ sơ của bạn</div>
+                                <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.5;">Khi tắt tùy chọn này, hồ sơ của bạn sẽ chuyển sang chế độ ẩn danh. Các công ty sẽ không thể tìm thấy bạn trong hệ thống săn đầu người, bảo vệ quyền riêng tư tối đa.</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
                 {{-- Personal info --}}
                 <div class="card" style="margin-bottom:20px">
                     <div class="card-header">
@@ -139,6 +157,23 @@
                             <label class="form-label">CV (PDF/Word)</label>
                             <input type="file" name="cv_file" class="form-control" accept=".pdf,.doc,.docx">
                             <div class="form-hint">PDF, DOC, DOCX - tối đa 5MB</div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Portfolio & Social --}}
+                <div class="card" style="margin-bottom:24px">
+                    <div class="card-header">
+                        <div class="card-title">Liên kết Portfolio</div>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group" style="margin-bottom:0">
+                            <label class="form-label"><i class="fab fa-github"></i> GitHub Link</label>
+                            <input type="url" name="github_link" class="form-control" value="{{ old('github_link', $profile?->github_link) }}" placeholder="https://github.com/your-username">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label class="form-label"><i class="fab fa-behance"></i> Behance / Dribbble</label>
+                            <input type="url" name="behance_link" class="form-control" value="{{ old('behance_link', $profile?->behance_link) }}" placeholder="https://behance.net/your-username">
                         </div>
                     </div>
                 </div>

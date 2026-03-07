@@ -16,6 +16,19 @@ class CandidateProfile extends Model
         'expected_salary',
         'location',
         'cv_file',
+        'is_seeking',
+        'blocked_companies',
+        'github_link',
+        'behance_link',
+        'portfolio_links',
+        'parsed_cv_data',
+    ];
+
+    protected $casts = [
+        'is_seeking' => 'boolean',
+        'blocked_companies' => 'array',
+        'portfolio_links' => 'array',
+        'parsed_cv_data' => 'array',
     ];
 
     public function user()

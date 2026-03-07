@@ -21,8 +21,8 @@ class ApplicationController extends Controller
 
         $applications = $job->applications()
             ->with('candidate.candidateProfile')
-            ->latest()
-            ->paginate(15);
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return view('company.applications.index', compact('job', 'applications'));
     }
@@ -66,6 +66,13 @@ class ApplicationController extends Controller
             'accepted' => 'Chấp nhận phỏng vấn',
             'rejected' => 'Từ chối',
         };
+
+        if ($request->wantsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => "Đã cập nhật trạng thái: {$statusLabel}",
+            ]);
+        }
 
         return back()->with('success', "Đã cập nhật trạng thái: {$statusLabel}");
     }

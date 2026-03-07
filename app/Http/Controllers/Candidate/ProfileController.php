@@ -28,11 +28,16 @@ class ProfileController extends Controller
             'expected_salary' => ['nullable', 'string', 'max:100'],
             'location' => ['nullable', 'string', 'max:255'],
             'cv_file' => ['nullable', 'mimes:pdf,doc,docx', 'max:5120'],
+            'is_seeking' => ['nullable', 'boolean'],
+            'github_link' => ['nullable', 'string', 'max:255', 'url'],
+            'behance_link' => ['nullable', 'string', 'max:255', 'url'],
         ], [
             'avatar.image' => 'File avatar phải là hình ảnh',
             'avatar.max' => 'Avatar không được lớn hơn 2MB',
             'cv_file.mimes' => 'CV phải là file PDF, DOC hoặc DOCX',
             'cv_file.max' => 'CV không được lớn hơn 5MB',
+            'github_link.url' => 'Link GitHub không hợp lệ',
+            'behance_link.url' => 'Link Behance không hợp lệ',
         ]);
 
         $user = auth()->user();
@@ -56,7 +61,11 @@ class ProfileController extends Controller
             'experience_years' => $request->experience_years,
             'expected_salary' => $request->expected_salary,
             'location' => $request->location,
+            'is_seeking' => $request->has('is_seeking'),
+            'github_link' => $request->github_link,
+            'behance_link' => $request->behance_link,
         ];
+
 
         // Handle CV file upload
         if ($request->hasFile('cv_file')) {

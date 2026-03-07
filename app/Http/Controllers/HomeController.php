@@ -21,6 +21,13 @@ class HomeController extends Controller
             'total_candidates' => \App\Models\User::where('role', 'candidate')->count(),
         ];
 
-        return view('home', compact('featuredJobs', 'stats'));
+        $featuredCompanies = \App\Models\User::where('role', 'company')
+            ->with('companyProfile')
+            ->has('companyProfile')
+            ->latest()
+            ->limit(6)
+            ->get();
+
+        return view('home', compact('featuredJobs', 'stats', 'featuredCompanies'));
     }
 }

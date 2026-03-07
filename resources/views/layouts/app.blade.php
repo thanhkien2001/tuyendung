@@ -16,24 +16,30 @@
 
     <style>
         :root {
-            --primary: #1a1a2e;
-            --accent: #e94560;
-            --accent-light: #ff6b6b;
+            --primary: #0f172a;
+            --primary-light: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: rgba(59, 130, 246, 0.1);
             --surface: #ffffff;
-            --surface-2: #f8f7f5;
-            --surface-3: #f0ede8;
-            --border: #e8e4dd;
-            --text: #1a1a1a;
-            --text-muted: #7a7672;
-            --text-light: #b5b0a8;
-            --success: #16a34a;
-            --warning: #d97706;
-            --info: #0891b2;
-            --danger: #dc2626;
-            --radius: 12px;
-            --radius-sm: 8px;
-            --shadow: 0 1px 3px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .04);
-            --shadow-md: 0 4px 12px rgba(0, 0, 0, .08), 0 12px 40px rgba(0, 0, 0, .06);
+            --surface-2: #f8fafc;
+            --surface-3: #f1f5f9;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #0ea5e9;
+            --danger: #ef4444;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --gradient-primary: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
         }
 
         *,
@@ -59,76 +65,91 @@
 
         /* ─── Navbar ─── */
         .navbar {
-            background: var(--surface);
+            background: rgba(255, 255, 255, 0.85);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
-            z-index: 100;
-            backdrop-filter: blur(8px);
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 4px 0;
+            box-shadow: var(--shadow-sm);
         }
 
         .navbar-inner {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 24px;
-            height: 60px;
+            padding: 0 32px;
+            height: 72px;
             display: flex;
             align-items: center;
-            gap: 32px;
+            justify-content: space-between;
         }
 
         .logo {
             font-family: 'Sora', sans-serif;
-            font-weight: 700;
-            font-size: 20px;
+            font-weight: 800;
+            font-size: 22px;
             color: var(--primary);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 24px;
         }
 
         .logo span {
-            color: var(--accent);
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .logo-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            display: inline-block;
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 40px;
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 8px;
             list-style: none;
-            flex: 1;
         }
 
         .nav-links a {
-            padding: 6px 14px;
-            border-radius: 8px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
             color: var(--text-muted);
             text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all .18s;
+            font-size: 14.5px;
+            font-weight: 600;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .nav-links a:hover,
+        .nav-links a:hover {
+            color: var(--accent);
+            background: var(--accent-soft);
+        }
+
         .nav-links a.active {
-            background: var(--surface-3);
-            color: var(--text);
+            color: var(--accent);
+            background: var(--accent-soft);
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-left: auto;
+            gap: 12px;
         }
 
         /* ─── Buttons ─── */
@@ -1137,24 +1158,27 @@
 
 <body>
     {{-- Navbar --}}
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="navbar-inner">
-            <a href="{{ route('home') }}" class="logo">
-                <span class="logo-dot"></span>Tuyen<span>Dung</span>
-            </a>
+            <div class="nav-group">
+                <a href="{{ route('home') }}" class="logo">
+                    <i class="fas fa-rocket"></i> Tuyen<span>Dung</span>.vn
+                </a>
 
-            <ul class="nav-links">
-                <li><a href="{{ route('jobs.index') }}" class="{{ request()->routeIs('jobs.*') ? 'active' : '' }}">Việc làm</a></li>
-                @auth
-                @if(auth()->user()->isCandidate())
-                <li><a href="{{ route('candidate.dashboard') }}" class="{{ request()->routeIs('candidate.*') ? 'active' : '' }}">Dashboard</a></li>
-                @elseif(auth()->user()->isCompany())
-                <li><a href="{{ route('company.dashboard') }}" class="{{ request()->routeIs('company.*') ? 'active' : '' }}">Dashboard</a></li>
-                @elseif(auth()->user()->isAdmin())
-                <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Admin</a></li>
-                @endif
-                @endauth
-            </ul>
+                <ul class="nav-links">
+                    <li><a href="{{ route('jobs.index') }}" class="{{ request()->routeIs('jobs.*') ? 'active' : '' }}">Tìm việc làm</a></li>
+                    <li><a href="#">Công ty</a></li>
+                    @auth
+                    @if(auth()->user()->isCandidate())
+                    <li><a href="{{ route('candidate.dashboard') }}" class="{{ request()->routeIs('candidate.*') ? 'active' : '' }}">Cá nhân</a></li>
+                    @elseif(auth()->user()->isCompany())
+                    <li><a href="{{ route('company.dashboard') }}" class="{{ request()->routeIs('company.*') ? 'active' : '' }}">Tuyển dụng</a></li>
+                    @elseif(auth()->user()->isAdmin())
+                    <li><a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">Quản trị</a></li>
+                    @endif
+                    @endauth
+                </ul>
+            </div>
 
             <div class="nav-actions">
                 @guest
@@ -1226,17 +1250,175 @@
 
     @yield('content')
 
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">Tuyen<span>Dung</span>.vn</div>
-            <p style="font-size:13px;max-width:400px;margin-top:8px">Nền tảng kết nối ứng viên và doanh nghiệp thông minh, được hỗ trợ bởi AI.</p>
-            <div class="footer-copy">
-                © {{ date('Y') }} TuyenDung.vn · Đồ án môn học
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <a href="/" class="logo" style="margin-bottom: 20px;">
+                        <i class="fas fa-briefcase"></i> Tuyen<span>Dung</span>.vn
+                    </a>
+                    <p class="footer-desc">Nền tảng Tuyển dụng & Kết nối việc làm hàng đầu, tích hợp trí tuệ nhân tạo (AI) giúp tối ưu hóa quá trình ứng tuyển cho hàng triệu người dùng.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4 class="footer-title">Ứng viên</h4>
+                    <ul>
+                        <li><a href="#">Việc làm mới nhất</a></li>
+                        <li><a href="#">Việc làm từ xa</a></li>
+                        <li><a href="#">Tạo CV chuyên nghiệp</a></li>
+                        <li><a href="#">Cẩm nang nghề nghiệp</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 class="footer-title">Doanh nghiệp</h4>
+                    <ul>
+                        <li><a href="#">Đăng tin tuyển dụng</a></li>
+                        <li><a href="#">Tìm kiếm nhân tài</a></li>
+                        <li><a href="#">Giải pháp nhân sự</a></li>
+                        <li><a href="#">Báo cáo thị trường</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4 class="footer-title">Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#">Trung tâm trợ giúp</a></li>
+                        <li><a href="#">Chính sách bảo mật</a></li>
+                        <li><a href="#">Điều khoản sử dụng</a></li>
+                        <li><a href="#">Liên hệ chúng tôi</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {{ date('Y') }} TuyenDung.vn — Bản quyền thuộc về Đội ngũ Phát triển. Kết nối tương lai từ hôm nay.</p>
             </div>
         </div>
     </footer>
 
+    <style>
+        .main-footer {
+            background: var(--primary);
+            color: #fff;
+            padding: 80px 0 40px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .footer-info .logo {
+            color: #fff;
+        }
+
+        .footer-desc {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14.5px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+    </style>
+
     <script>
+        // Navbar Scrolled Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
         // Close dropdown on outside click
         document.addEventListener('click', function(e) {
             document.querySelectorAll('.dropdown').forEach(d => {

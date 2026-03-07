@@ -104,6 +104,19 @@
 
 <div class="page-body">
     <div class="container">
+        @if($profile && !$profile->is_seeking)
+        <div class="alert" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: #b91c1c; border-radius: var(--radius); padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
+            <i class="fas fa-user-secret" style="font-size: 20px; margin-top: 2px;"></i>
+            <div>
+                <strong style="display: block; margin-bottom: 4px;">Hồ sơ của bạn đang ở chế độ ẩn danh</strong>
+                <span style="font-size: 14px;">Bạn đã tắt trạng thái tìm việc. Các Nhà Tuyển Dụng sẽ không thể tìm thấy hồ sơ của bạn trên hệ thống. Trạng thái này không ảnh hưởng đến các công việc bạn trực tiếp ứng tuyển.</span>
+                <div style="margin-top: 8px;">
+                    <a href="{{ route('candidate.profile.edit') }}" style="color: #b91c1c; font-weight: 600; font-size: 14px; text-decoration: underline;">Thay đổi trạng thái</a>
+                </div>
+            </div>
+        </div>
+        @endif
+
         {{-- Stats row --}}
         <div class="grid grid-3" style="margin-bottom:24px">
             <div class="stat-box accent-border">
@@ -223,7 +236,7 @@
                     <div style="font-size:14px;font-weight:600;margin-bottom:12px">Hồ sơ của bạn</div>
                     @php
                     $completedFields = 0;
-                    $totalFields = 6;
+                    $totalFields = 8;
                     if($profile) {
                     if($profile->title) $completedFields++;
                     if($profile->summary) $completedFields++;
@@ -231,6 +244,8 @@
                     if($profile->education) $completedFields++;
                     if($profile->experience_years) $completedFields++;
                     if($profile->cv_file) $completedFields++;
+                    if($profile->github_link) $completedFields++;
+                    if($profile->behance_link) $completedFields++;
                     }
                     $percent = $totalFields > 0 ? round($completedFields / $totalFields * 100) : 0;
                     @endphp
