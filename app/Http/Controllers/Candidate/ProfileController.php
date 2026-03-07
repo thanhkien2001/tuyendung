@@ -71,6 +71,47 @@ class ProfileController extends Controller
         if ($request->hasFile('cv_file')) {
             $cvPath = $request->file('cv_file')->store('cvs', 'public');
             $profileData['cv_file'] = $cvPath;
+
+            if ($request->file('cv_file')->getClientOriginalExtension() === 'pdf') {
+                try {
+                    $parser = new \Smalot\PdfParser\Parser();
+                    $pdf = $parser->parseFile(storage_path("app/public/{$cvPath}"));
+                    $text = $pdf->getText();
+
+                    if (!empty(trim($text))) {
+                        $text = mb_substr($text, 0, 10000); // Limit text length
+
+                        $schema = [
+                            'name' => 'string, Tên ứng viên',
+                            'title' => 'string, Chức danh chuyên môn / Vị trí',
+                            'years_of_experience' => 'integer, Số năm kinh nghiệm làm việc (tính bằng số nguyên)',
+                            'skills' => 'array of strings, Danh sách các kỹ năng cốt lõi (frameworks, ngôn ngữ)',
+                        ];
+
+                        $parsedData = \Laravel\Ai\Facades\Ai::object(
+                            "Bóc tách thông tin từ nội dung CV PDF. Trả về đúng định dạng yêu cầu. Nội dung CV:\n\n" . $text,
+                            $schema
+                        );
+
+                        if ($parsedData) {
+                            $profileData['parsed_cv_data'] = $parsedData;
+
+                            // Auto-fill some fields if they are currently completely empty
+                            if (empty($profileData['skills']) && !empty($parsedData['skills'])) {
+                                $profileData['skills'] = implode(', ', $parsedData['skills']);
+                            }
+                            if (empty($profileData['experience_years']) && !empty($parsedData['years_of_experience'])) {
+                                $profileData['experience_years'] = $parsedData['years_of_experience'] . ' năm';
+                            }
+                            if (empty($profileData['title']) && !empty($parsedData['title'])) {
+                                $profileData['title'] = $parsedData['title'];
+                            }
+                        }
+                    }
+                } catch (\Exception $e) {
+                    \Illuminate\Support\Facades\Log::error('Lỗi phân tích CV PDF: ' . $e->getMessage());
+                }
+            }
         }
 
         $user->candidateProfile()->updateOrCreate(
