@@ -81,17 +81,10 @@ class ProfileController extends Controller
                     if (!empty(trim($text))) {
                         $text = mb_substr($text, 0, 10000); // Limit text length
 
-                        $schema = [
-                            'name' => 'string, Tên ứng viên',
-                            'title' => 'string, Chức danh chuyên môn / Vị trí',
-                            'years_of_experience' => 'integer, Số năm kinh nghiệm làm việc (tính bằng số nguyên)',
-                            'skills' => 'array of strings, Danh sách các kỹ năng cốt lõi (frameworks, ngôn ngữ)',
-                        ];
-
-                        $parsedData = \Laravel\Ai\Ai::object(
-                            "Bóc tách thông tin từ nội dung CV PDF. Trả về đúng định dạng yêu cầu. Nội dung CV:\n\n" . $text,
-                            $schema
-                        );
+                        $agent = new \App\Ai\Agents\SmartCvParserAgent();
+                        /** @var \Laravel\Ai\Responses\StructuredAgentResponse $response */
+                        $response = $agent->prompt("Nội dung CV:\n\n" . $text);
+                        $parsedData = is_array($response->structured) ? $response->structured : json_decode($response->text, true);
 
                         if ($parsedData) {
                             $profileData['parsed_cv_data'] = $parsedData;
