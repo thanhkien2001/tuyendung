@@ -88,7 +88,7 @@ class ProfileController extends Controller
                             'skills' => 'array of strings, Danh sách các kỹ năng cốt lõi (frameworks, ngôn ngữ)',
                         ];
 
-                        $parsedData = \Laravel\Ai\Facades\Ai::object(
+                        $parsedData = \Laravel\Ai\Ai::object(
                             "Bóc tách thông tin từ nội dung CV PDF. Trả về đúng định dạng yêu cầu. Nội dung CV:\n\n" . $text,
                             $schema
                         );
