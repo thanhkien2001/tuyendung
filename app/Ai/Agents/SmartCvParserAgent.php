@@ -11,7 +11,12 @@ use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Messages\Message;
 use Laravel\Ai\Promptable;
 use Stringable;
+use Laravel\Ai\Attributes\Provider;
+use Laravel\Ai\Attributes\Model;
+use Laravel\Ai\Enums\Lab;
 
+#[Provider(Lab::Groq)]
+#[Model('llama-3.3-70b-versatile')]
 class SmartCvParserAgent implements Agent, HasStructuredOutput
 {
     use Promptable;
@@ -30,12 +35,12 @@ class SmartCvParserAgent implements Agent, HasStructuredOutput
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string('Họ và tên ứng viên')->nullable(),
-            'title' => $schema->string('Chức danh chuyên môn hoặc vị trí mong muốn (VD: Backend Developer, PHP Dev)')->nullable(),
-            'years_of_experience' => $schema->integer('Tổng số năm kinh nghiệm (số nguyên)')->nullable(),
+            'name' => $schema->string('Họ và tên ứng viên')->nullable()->required(),
+            'title' => $schema->string('Chức danh chuyên môn hoặc vị trí mong muốn (VD: Backend Developer, PHP Dev)')->nullable()->required(),
+            'years_of_experience' => $schema->integer('Tổng số năm kinh nghiệm (số nguyên)')->nullable()->required(),
             'skills' => $schema->array()->items(
-                $schema->string('Tên công nghệ (Laravel, React, Git, v.v.)')
-            )->description('Danh sách kỹ năng công nghệ cốt lõi')->nullable(),
+                $schema->string('Tên công nghệ (Laravel, React, Git, v.v.)')->required()
+            )->description('Danh sách kỹ năng công nghệ cốt lõi')->nullable()->required(),
         ];
     }
 }
