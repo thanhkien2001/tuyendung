@@ -31,6 +31,10 @@ Route::post('/dang-xuat', [LoginController::class, 'logout'])->name('logout');
 Route::get('/viec-lam', [JobController::class, 'index'])->name('jobs.index');
 Route::get('/viec-lam/{job}', [JobController::class, 'show'])->name('jobs.show');
 
+// Public company profile
+Route::get('/cong-ty/{company}', [\App\Http\Controllers\CompanyProfileController::class, 'show'])->name('companies.show');
+Route::post('/cong-ty/{company}/theo-doi', [\App\Http\Controllers\CompanyProfileController::class, 'toggleFollow'])->name('companies.follow')->middleware('auth');
+
 // Candidate routes
 Route::middleware(['auth', 'role:candidate'])->prefix('ung-vien')->name('candidate.')->group(function () {
     Route::get('/dashboard', [CandidateDashboard::class, 'index'])->name('dashboard');
@@ -55,6 +59,10 @@ Route::middleware(['auth', 'role:candidate'])->prefix('ung-vien')->name('candida
 // Company routes
 Route::middleware(['auth', 'role:company'])->prefix('doanh-nghiep')->name('company.')->group(function () {
     Route::get('/dashboard', [CompanyDashboard::class, 'index'])->name('dashboard');
+
+    // Branding & Profile
+    Route::get('/ho-so-thuong-hieu', [\App\Http\Controllers\Company\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/ho-so-thuong-hieu', [\App\Http\Controllers\Company\ProfileController::class, 'update'])->name('profile.update');
 
     // Job management
     Route::get('/tin-tuyen-dung', [CompanyJobController::class, 'index'])->name('jobs.index');

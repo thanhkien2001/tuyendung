@@ -148,6 +148,9 @@
                     @if($job->company->companyProfile?->address)
                     <div style="margin-top:12px;font-size:13px;color:var(--text-muted)"><i class="fa-solid fa-location-dot"></i> {{ $job->company->companyProfile->address }}</div>
                     @endif
+                    <div style="margin-top: 16px;">
+                        <a href="{{ route('companies.show', $job->company) }}" class="btn btn-outline btn-sm" style="width: 100%; justify-content: center;">Xem hồ sơ công ty</a>
+                    </div>
                 </div>
             </div>
         </div>

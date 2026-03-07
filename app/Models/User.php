@@ -59,6 +59,16 @@ class User extends Authenticatable
         return $this->role === 'candidate';
     }
 
+    public function followedCompanies()
+    {
+        return $this->belongsToMany(User::class, 'company_followers', 'user_id', 'company_id')->withTimestamps();
+    }
+
+    public function companyFollowers()
+    {
+        return $this->belongsToMany(User::class, 'company_followers', 'company_id', 'user_id')->withTimestamps();
+    }
+
     public function isCompany(): bool
     {
         return $this->role === 'company';

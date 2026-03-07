@@ -8,9 +8,12 @@
         <div style="display:flex;align-items:center;justify-content:space-between">
             <div>
                 <div class="page-title">{{ $profile?->company_name ?? $user->name }}</div>
-                <div class="page-subtitle">Quản lý tin tuyển dụng và ứng viên</div>
+                <div class="page-subtitle">Quản lý tin tuyển dụng và thương hiệu</div>
             </div>
-            <a href="{{ route('company.jobs.create') }}" class="btn btn-primary">+ Đăng tin mới</a>
+            <div style="display:flex;gap:12px;">
+                <a href="{{ route('company.profile.edit') }}" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);"><i class="fas fa-building" style="margin-right: 8px;"></i> Cập nhật Thương hiệu</a>
+                <a href="{{ route('company.jobs.create') }}" class="btn btn-primary">+ Đăng tin mới</a>
+            </div>
         </div>
     </div>
 </div>

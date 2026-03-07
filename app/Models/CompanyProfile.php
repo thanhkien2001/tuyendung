@@ -10,12 +10,20 @@ class CompanyProfile extends Model
         'user_id',
         'company_name',
         'logo',
+        'banner',
+        'video_link',
+        'gallery',
         'description',
+        'culture_description',
         'address',
         'website',
         'phone',
         'industry',
         'company_size',
+    ];
+
+    protected $casts = [
+        'gallery' => 'array',
     ];
 
     public function user()
