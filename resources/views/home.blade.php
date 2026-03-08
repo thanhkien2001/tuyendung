@@ -240,7 +240,6 @@
 {{-- Hero --}}
 <section class="hero">
     <div class="hero-inner">
-        <div class="hero-tag">AI-powered matching</div>
         <h1>Tìm việc <em>thông minh</em><br>với sự hỗ trợ của AI</h1>
         <p class="hero-desc">Hệ thống phân tích kỹ năng của bạn và đề xuất công việc phù hợp nhất — nhanh hơn, chính xác hơn.</p>
 

@@ -131,7 +131,7 @@
                     <div class="ai-section-header">
                         <div class="card-title" style="margin:0">Gợi ý việc làm</div>
                         @if($aiAvailable)
-                        <div class="ai-label">✦ Gemini AI</div>
+                        <div class="ai-label"></div>
                         @else
                         <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:var(--surface-3);border:1px solid var(--border);border-radius:20px;font-size:12px;font-weight:500;color:var(--text-muted)">⚡ Gợi ý theo kỹ năng</div>
                         @endif
