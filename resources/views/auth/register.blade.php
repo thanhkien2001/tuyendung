@@ -158,7 +158,6 @@
                     <label class="role-option">
                         <input type="radio" name="role" value="candidate" {{ old('role', 'candidate') === 'candidate' ? 'checked' : '' }} required>
                         <div class="role-label">
-                            <span class="role-icon">🎓</span>
                             <span class="role-name">Ứng viên</span>
                             <span class="role-desc">Tìm việc làm phù hợp</span>
                         </div>
@@ -166,7 +165,6 @@
                     <label class="role-option">
                         <input type="radio" name="role" value="company" {{ old('role') === 'company' ? 'checked' : '' }}>
                         <div class="role-label">
-                            <span class="role-icon">🏢</span>
                             <span class="role-name">Doanh nghiệp</span>
                             <span class="role-desc">Đăng tin, tìm ứng viên</span>
                         </div>
