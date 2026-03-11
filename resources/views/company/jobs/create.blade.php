@@ -81,7 +81,7 @@
                 <div class="card" style="margin-bottom:24px">
                     <div class="card-header">
                         <div class="card-title">Kỹ năng & Thời hạn</div>
-                        <span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:linear-gradient(135deg,rgba(233,69,96,.1),rgba(124,58,237,.1));border:1px solid rgba(124,58,237,.2);border-radius:20px;font-size:11px;font-weight:600;color:#7c3aed">✦ AI dùng dữ liệu này</span>
+                        <span>AI dùng dữ liệu này</span>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Kỹ năng yêu cầu</label>
